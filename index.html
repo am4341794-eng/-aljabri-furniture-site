@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض الجابري للأثاث - فخامة وجودة</title>
+    <!-- Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- جلب خطوط جوجل -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #8b6c46; /* لون ذهبي/بني كلاسيكي للأثاث */
+            --secondary-color: #1a1a1a;
+            --light-bg: #f9f9f9;
+            --white: #ffffff;
+            --whatsapp-color: #25D366;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--secondary-color);
+        }
+
+        /* الهيدر والنافبار */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary-color);
+        }
+
+        /* قسم البانر الرئيسي */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 20px;
+            max-width: 600px;
+        }
+
+        /* الفلاتر والتصنيفات */
+        .categories-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 40px auto 20px;
+            flex-wrap: wrap;
+            padding: 0 10px;
+            max-width: 1200px;
+        }
+
+        .tab-btn {
+            background-color: var(--white);
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        /* شبكة المنتجات */
+        .products-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 5%;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: #eee;
+        }
+
+        .product-info {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .product-price {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 15px;
+            margin-top: auto;
+        }
+
+        .btn-order {
+            background-color: var(--whatsapp-color);
+            color: var(--white);
+            text-align: center;
+            padding: 10px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .btn-order:hover {
+            background-color: #1ebe57;
+        }
+
+        /* قسم التواصل والمعلومات */
+        .footer-info {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            padding: 40px 5%;
+            margin-top: 60px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .footer-box h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 5px;
+            display: inline-block;
+        }
+
+        .footer-box p, .footer-box div {
+            margin-bottom: 10px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .footer-box i {
+            margin-left: 10px;
+            color: var(--primary-color);
+        }
+
+        /* زر واتساب العائم */
+        .whatsapp-floating {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background-color: var(--whatsapp-color);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .whatsapp-floating:hover {
+            transform: scale(1.1);
+        }
+
+        /* شاشات الموبايل */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .hero h1 {
+                font-size: 30px;
+            }
+            .tab-btn {
+                padding: 8px 15px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الهيدر -->
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo">معرض الجابري للأثاث</a>
+            <ul class="nav-links">
+                <li><a href="#" class="active">الرئيسية</a></li>
+                <li><a href="#products-section">المنتجات</a></li>
+                <li><a href="#contact">اتصل بنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- البانر الرئيسي -->
+    <section class="hero">
+        <h1>مرحباً بكم في معرض الجابري</h1>
+        <p>أرقى موديلات الأثاث المنزلي (غرف نوم، انتريهات، صالونات) بأعلى جودة وأفضل الأسعار في مصر.</p>
+        <p>بإدارة أ / مصطفى الجابري</p>
+    </section>
+
+    <!-- أزرار الفلاتر -->
+    <div class="categories-tabs">
+        <button class="tab-btn active" onclick="filterCategory('all', this)">الكل</button>
+        <button class="tab-btn" onclick="filterCategory('bedroom', this)">غرف نوم</button>
+        <button class="tab-btn" onclick="filterCategory('living', this)">انتريهات</button>
+        <button class="tab-btn" onclick="filterCategory('salon', this)">صالونات</button>
+        <button class="tab-btn" onclick="filterCategory('shoes', this)">جزامات</button>
+        <button class="tab-btn" onclick="filterCategory('mattress', this)">مراتب</button>
+    </div>
+
+    <!-- قسم المنتجات -->
+    <main class="products-section" id="products-section">
+        <div class="products-grid" id="products-container">
+            <!-- سيتم توليد الـ 50 منتج هنا تلقائياً بواسطة الجافاسكريبت -->
+        </div>
+    </main>
+
+    <!-- الفوتر وبيانات الاتصال -->
+    <footer class="footer-info" id="contact">
+        <div class="footer-container">
+            <div class="footer-box">
+                <h3>معرض الجابري للأثاث</h3>
+                <p>متميزون في صناعة وتجارة الأثاث المنزلي العصري والكلاسيكي. نضمن لكم الجودة العالية وخامات الخشب الطبيعي الممتازة.</p>
+            </div>
+            <div class="footer-box">
+                <h3>العنوان ومواعيد العمل</h3>
+                <div><i class="fa-solid fa-location-dot"></i> الجيزة - فيصل - المطبعة</div>
+                <div><i class="fa-solid fa-clock"></i> مفتوح يومياً من 12 ظهراً حتى 11 مساءً</div>
+            </div>
+            <div class="footer-box">
+                <h3>تواصل معنا</h3>
+                <div><i class="fa-solid fa-user"></i> الإدارة: أ / مصطفى الجابري</div>
+                <div><i class="fa-solid fa-phone"></i> +20 111 405 4709</div>
+                <p style="margin-top: 15px;">اضغط على أي منتج لطلبه مباشرة وتأكيد السعر عبر الواتساب.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- زر واتساب العائم العام -->
+    <a href="https://wa.me/201114054709?text=السلام%20عليكم%20معرض%20الجابري،%20أود%20الاستفسار%20عن%20الأثاث" class="whatsapp-floating" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- جافا سكريبت لتوليد الـ 50 منتج والتحكم بالفلاتر -->
+    <script>
+        // رقم الواتساب الخاص بك مجهز للروابط
+        const whatsappNumber = "201114054709";
+
+        // مصفوفة تحتوي على تصنيفات المنتجات وأسماء وصور تقريبية
+        const categories = {
+            bedroom: { name: "غرف نوم", count: 10, startPrice: 35000, img: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=400&q=80" },
+            living: { name: "انتريه عالي الجودة", count: 10, startPrice: 18000, img: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=400&q=80" },
+            salon: { name: "صالون فاخر", count: 10, startPrice: 25000, img: "https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=400&q=80" },
+            shoes: { name: "جزامة مودرن", count: 10, startPrice: 2500, img: "https://images.unsplash.com/photo-1595940875064-6f32015f429a?auto=format&fit=crop&w=400&q=80" },
+            mattress: { name: "مرتبة طبي مريح", count: 10, startPrice: 4000, img: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=400&q=80" }
+        };
+
+        const products = [];
+
+        // توليد 50 منتج تلقائياً (10 منتجات لكل قسم)
+        let idCounter = 1;
+        for (const [key, cat] of Object.entries(categories)) {
+            for (let i = 1; i <= cat.count; i++) {
+                // توليد سعر متغير تصاعدياً لتبدو الأسعار حقيقية ومختلفة
+                const finalPrice = cat.startPrice + (i * 500); 
+                products.push({
+                    id: idCounter++,
+                    category: key,
+                    title: `${cat.name} - موديل رقم ${i}`,
+                    price: `${finalPrice.toLocaleString('ar-EG')} ج.م`,
+                    image: cat.img
+                });
+            }
+        }
+
+        // دالة لعرض المنتجات في الصفحة
+        function displayProducts(productsList) {
+            const container = document.getElementById('products-container');
+            container.innerHTML = '';
+
+            productsList.forEach(product => {
+                // إعداد رسالة الواتساب المخصصة لكل منتج
+                const message = encodeURIComponent(`السلام عليكم يا أستاذ مصطفى، أود الاستفسار عن: ${product.title} بسعر ${product.price} المعروض في موقعكم.`);
+                const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${message}`;
+
+                const cardHtml = `
+                    <div class="product-card" data-category="${product.category}">
+                        <img src="${product.image}" alt="${product.title}" class="product-img">
+                        <div class="product-info">
+                            <h3 class="product-title">${product.title}</h3>
+                            <div class="product-price">${product.price}</div>
+                            <a href="${whatsappUrl}" target="_blank" class="btn-order">
+                                <i class="fa-brands fa-whatsapp"></i> اطلب عبر واتساب
+                            </a>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += cardHtml;
+            });
+        }
+
+        // دالة الفلترة عند الضغط على الأقسام
+        function filterCategory(category, button) {
+            // تغيير حالة الزر النشط
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+
+            if (category === 'all') {
+                displayProducts(products);
+            } else {
+                const filtered = products.filter(p => p.category === category);
+                displayProducts(filtered);
+            }
+        }
+
+        // تشغيل العرض الأولي للمنتجات الـ 50 عند فتح الصفحة
+        window.onload = () => {
+            displayProducts(products);
+        };
+    </script>
+</body>
+</html>
